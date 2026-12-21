@@ -1,0 +1,25 @@
+{
+  "expo": {
+    "name": "360Auto ERP Mobile",
+    "slug": "360auto-mobile",
+    "version": "2.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F4F7FB",
+    "android": {
+      "package": "com.auto360.erp",
+      "versionCode": 210,
+      "permissions": [
+        "INTERNET",
+        "CAMERA",
+        "ACCESS_FINE_LOCATION",
+        "BLUETOOTH",
+        "BLUETOOTH_CONNECT",
+        "BLUETOOTH_SCAN"
+      ]
+    },
+    "extra": {
+      "apiBaseUrl": "https://your-360auto-server.example.com"
+    }
+  }
+}

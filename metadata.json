@@ -1,0 +1,6 @@
+{
+  "name": "360Auto",
+  "description": "Auto Finance & Vehicle Loan Management ERP platform with full-width light dashboard, RBAC, loan origination, billing, recovery, double-entry accounting, multi-language support, MySQL schema, and companion mobile app.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

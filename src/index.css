@@ -1,0 +1,188 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Tamil", "Nirmala UI", "Noto Sans Telugu", "Noto Sans Devanagari", "Noto Sans Kannada", "Noto Sans Malayalam", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html, body, #root {
+    min-width: 320px;
+    min-height: 100%;
+  }
+
+  body {
+    background: #F4F7FB;
+    color: #1E293B;
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  button, a, select, input, textarea {
+    outline-color: #2563EB;
+  }
+
+  button, a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .app-shell main table {
+    border-collapse: separate;
+    border-spacing: 0;
+  }
+
+  .app-shell main thead {
+    background-color: #F8FAFC;
+  }
+
+  .app-shell main thead th {
+    color: #475569;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.035em;
+    border-bottom: 1px solid #E2E8F0;
+  }
+
+  .app-shell main tbody tr:hover > td {
+    background-color: #F8FBFF;
+  }
+
+  :focus-visible {
+    outline: 2px solid #3B82F6;
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.app-shell main .text-xs {
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+}
+
+.app-shell main .text-sm {
+  font-size: 0.9375rem;
+  line-height: 1.4rem;
+}
+
+.app-shell main [class~="text-[11px]"] {
+  font-size: 0.75rem;
+  line-height: 1.1rem;
+}
+
+.app-shell main [class~="text-[10.5px]"] {
+  font-size: 0.71875rem;
+  line-height: 1rem;
+}
+
+.app-shell main [class~="text-[10px]"] {
+  font-size: 0.6875rem;
+  line-height: 0.95rem;
+}
+
+.app-shell main .text-xl {
+  font-size: 1.35rem;
+  line-height: 1.85rem;
+}
+
+.app-shell main .text-2xl {
+  font-size: 1.65rem;
+  line-height: 2rem;
+}
+
+.app-shell {
+  height: 100vh;
+  height: 100dvh;
+}
+
+.login-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+/* Crisp light scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F1F5F9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94A3B8;
+}
+
+.company-print-branding {
+  display: none;
+}
+
+.unicode-print {
+  font-family: var(--font-sans);
+}
+
+@media print {
+  body {
+    background: #FFFFFF !important;
+    color: #1E293B !important;
+  }
+  .app-shell main thead {
+    background-color: #FFFFFF !important;
+  }
+  .app-shell main tbody tr:hover > td {
+    background-color: transparent !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .print-sheet {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  .company-print-branding {
+    display: flex !important;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #CBD5E1;
+    color: #1E293B !important;
+    font-size: 13px;
+    line-height: 1.25;
+  }
+  .company-print-branding-logo {
+    width: 44px;
+    height: 44px;
+    flex: none;
+    object-fit: contain;
+  }
+  .company-print-branding-legal {
+    margin-top: 2px;
+    color: #64748B !important;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 640px) {
+  .app-shell {
+    min-height: 100svh;
+  }
+}
