@@ -5,7 +5,7 @@
 module.exports = () => {
   const version = process.env.APP_VERSION || '2.1.0';
   const versionCode = Number(process.env.ANDROID_VERSION_CODE || 210);
-  const apiBaseUrl = process.env.EXPO_PUBLIC_API_URL || 'https://your-360auto-server.example.com';
+  const apiBaseUrl = process.env.EXPO_PUBLIC_API_URL || 'https://360auto.harixtechsolutions.com';
 
   return {
     expo: {
@@ -39,6 +39,14 @@ module.exports = () => {
         ],
       },
       plugins: [
+        [
+          'expo-build-properties',
+          {
+            android: {
+              kotlinVersion: '1.9.25',
+            },
+          },
+        ],
         'expo-sqlite',
         'expo-image-picker',
         [
@@ -50,6 +58,9 @@ module.exports = () => {
         ],
       ],
       extra: {
+        eas: {
+          projectId: '32ef8a4f-9a17-45a0-a9d3-ab065c70725e',
+        },
         apiBaseUrl,
         releaseChannel: process.env.APP_CHANNEL || 'production',
         roleMode: 'unified-admin-staff',
