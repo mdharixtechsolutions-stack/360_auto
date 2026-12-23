@@ -615,8 +615,8 @@ export default function App() {
 
       <div className="flex-1 min-w-0 h-full flex flex-col overflow-hidden">
         {/* Light full-width fixed header */}
-        <header className="h-16 bg-white border-b border-slate-200 px-4 sm:px-6 flex items-center justify-between gap-3 shrink-0 z-20 no-print">
-          <div className="flex items-center gap-2 min-w-0 flex-1">
+        <header className="min-h-16 h-auto bg-white border-b border-slate-200 px-3 sm:px-6 py-2 2xl:py-0 flex flex-wrap 2xl:flex-nowrap items-center justify-between gap-x-3 gap-y-2 shrink-0 z-20 no-print">
+          <div className="flex items-center gap-2 min-w-0 flex-1 max-2xl:basis-full">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
@@ -643,7 +643,7 @@ export default function App() {
               <span className="truncate text-xs font-bold text-slate-800">{data?.company?.name || '360Auto Finance'}</span>
             </div>
 
-            <div className="relative max-w-md w-full">
+            <div className="relative max-w-md w-full min-w-0 max-2xl:flex-1">
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
@@ -679,7 +679,7 @@ export default function App() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
+          <div className="flex items-center justify-end gap-2 min-w-0 shrink-0 max-2xl:w-full max-2xl:flex-wrap">
           {data?.allowedBranches?.length > 0 && (
             <label className="flex min-w-0 items-center gap-1 rounded-xl border border-blue-100 bg-blue-50/70 px-1.5 sm:px-2.5 py-1.5 text-xs font-semibold text-slate-700">
               <span className="hidden md:inline text-blue-700">Branch</span>

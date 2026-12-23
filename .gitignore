@@ -2,6 +2,9 @@ node_modules/
 build/
 dist/
 coverage/
+mobile/*.apk
+server/releases/360Auto.apk
+server/releases/*.previous-*.apk
 .DS_Store
 *.log
 .env*

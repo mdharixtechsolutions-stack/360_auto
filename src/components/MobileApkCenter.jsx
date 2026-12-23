@@ -164,9 +164,17 @@ export default function MobileApkCenter({ data, onRefresh, onToast, onRequireAut
         onToast(message, 'error');
       }
     } catch {
-      const message = 'Could not reach the APK download endpoint. Verify URL or server status.';
-      setDownloadMessage(message);
-      onToast(message, 'error');
+      // Some browsers and reverse proxies prevent fetch() from exposing a
+      // manual redirect response. Let the browser follow the download route
+      // directly instead of treating that as an unavailable APK endpoint.
+      const link = document.createElement('a');
+      link.href = new URL(targetUrl, window.location.origin).toString();
+      link.rel = 'noopener noreferrer';
+      link.download = apkRelease?.fileName || `360Auto-v${versionLabel}.apk`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      onToast(`Opening APK download (v${versionLabel}).`);
     } finally {
       setDownloading(false);
     }

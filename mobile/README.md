@@ -1,49 +1,35 @@
-# 360Auto Companion Android APK (Pure JavaScript)
+# 360Auto Android CRM
 
-This repository uses **100% pure JavaScript (`.js` / `.jsx`) — zero TypeScript (`.ts` / `.tsx`)**.
-A single signed Android APK automatically switches between **Admin / Superadmin / Manager** and **Collection Staff / Agent** screens based on login role.
+The Android client uses React Native screens and calls the existing Node/Express API. The backend remains responsible for authentication, role permissions, branch and book scope, finance calculations, and database writes. The Android app never connects directly to MySQL.
 
-## Option A (Recommended): React Native (Expo JS) + EAS Build
-Supports offline SQLite queue sync (`expo-sqlite`), GPS check-in, camera KYC uploads, and Bluetooth 58mm/80mm thermal receipt printing.
+## Configure the API
+
+The default API origin is `https://360auto.harixtechsolutions.com`. Set `EXPO_PUBLIC_API_URL` before creating a build when the CRM backend is hosted elsewhere.
+
+For an Android emulator running the backend on the development computer, use `EXPO_PUBLIC_API_URL=http://10.0.2.2:3000`. A physical device must use a reachable LAN address or HTTPS host. The backend and database must be running for CRM data and write operations.
+
+## Run on Android
 
 ```bash
-cd mobile
 npm install
+npm start
+```
+
+Press `a` in the Expo terminal to launch an Android emulator. Build an installable APK with:
+
+```bash
 npx eas login
-# Preview / internal signed APK (android.buildType: "apk")
-npx eas build --platform android --profile preview
-# Production signed APK
-npm run build:apk:prod
+npm run build:apk
 ```
 
-Files:
-- `mobile/app.config.js` (dynamic Expo JS config)
-- `mobile/eas.json` (APK build profiles)
-- `mobile/babel.config.js` (Metro/Babel JS config)
-- `mobile/src/services/offlineQueue.js` (SQLite + AsyncStorage fallback + Force Update check)
+The API URL is captured in the APK at build time. Build a new APK after changing `EXPO_PUBLIC_API_URL`.
 
-## Option B (Web Wrapper): Capacitor JS
-Wraps the existing 360Auto React (`.jsx`) build from `dist/` directly into an Android APK.
+## Native app structure
 
-```bash
-# From repo root
-npm install
-npm install --save-dev @capacitor/core @capacitor/cli @capacitor/android
-npm run build
-npx cap add android
-npx cap sync android
-cd android && ./gradlew assembleRelease
-```
+- `App.js` restores the mobile session and starts login or the CRM shell.
+- `src/screens/MobileCrmShell.js` provides the mobile navigation and CRM module views.
+- `src/screens/CollectionScreen.js` handles EMI collection, receipt creation, UPI QR, PTP entry, and offline receipt queueing.
+- `src/services/api.js` calls the authenticated backend API and refreshes sessions.
+- `src/services/offlineQueue.js` stores mobile collection events for later synchronization.
 
-Files:
-- `capacitor.config.js`
-- `capacitor.config.json`
-
-## Hosting the Signed APK for the Web Download Button
-The Web UI (**Settings → Mobile App (APK)**) hits `/api/app-releases/latest/download`:
-1. **Direct file hosting**: Place the signed binary at `server/releases/360Auto.apk` (or set `APP_APK_FILE_PATH`).
-2. **External URL hosting**: Set `APP_APK_DOWNLOAD_URL` in `.env`, or paste the HTTPS artifact URL inside **Settings → Mobile App (APK)**.
-3. Verify the checksum before publishing:
-   ```bash
-   sha256sum server/releases/360Auto.apk
-   ```
+Use HTTPS for client deployments. The HTTP emulator URL is for local development only.

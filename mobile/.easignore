@@ -1,0 +1,9 @@
+node_modules/
+dist/
+build/
+*.apk
+server/releases/**
+**/releases/*.apk
+**/releases/*.apk.previous-*
+../.git/
+../.env

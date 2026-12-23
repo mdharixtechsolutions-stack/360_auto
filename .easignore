@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+mobile/node_modules/
+mobile/dist/
+mobile/build/
+mobile/*.apk
+server/releases/*.apk*
+.git/
+.env

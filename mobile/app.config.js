@@ -24,6 +24,7 @@ module.exports = () => {
         package: 'com.auto360.erp',
         versionCode,
         softwareKeyboardLayoutMode: 'resize',
+        usesCleartextTraffic: apiBaseUrl.startsWith('http://'),
         permissions: [
           'INTERNET',
           'ACCESS_NETWORK_STATE',
