@@ -236,6 +236,7 @@ export default function LoanEntryViews({
   const [modalOpen, setModalOpen] = useState(false);
   const [editingLoan, setEditingLoan] = useState(null);
   const [form, setForm] = useState(() => emptyForm(loanType, data));
+  const [emiDrafts, setEmiDrafts] = useState({});
   const [custLookup, setCustLookup] = useState('');
   const [fieldErrors, setFieldErrors] = useState({});
   const [customVehicle, setCustomVehicle] = useState(false);
@@ -1541,7 +1542,7 @@ export default function LoanEntryViews({
                   {data.locations.map((l) => <option key={l.id} value={l.id}>{l.id} · {[l.district, l.city, l.place].filter(Boolean).join(' - ')}</option>)}
                 </select>
               </Field>
-              <Field label="Collections Agent">
+              <Field label="Agent">
                 <select className={inputCls} value={form.agentId || ''} onChange={(e) => setForm({
                   ...form,
                   agentId: e.target.value,
@@ -1954,7 +1955,6 @@ export default function LoanEntryViews({
                       <div className="text-xs font-bold text-slate-800">EMI Schedule Preview</div>
                       <div className="text-[10px] text-slate-500">Principal stays fixed at loan principal ÷ {previewCalc.tenure}; editing EMI adjusts interest only.</div>
                     </div>
-                    {editingLoan && <span className="text-[10px] font-semibold text-amber-700">Existing loan schedule is read-only here.</span>}
                   </div>
                   <div className="max-h-64 overflow-auto">
                     <table className="w-full min-w-[650px] text-xs">
@@ -1978,28 +1978,43 @@ export default function LoanEntryViews({
                             <td className="px-3 py-1.5 text-right font-mono text-rose-700">{formatINRExact(row.penaltyAmount || 0)}</td>
                             <td className="px-3 py-1.5 text-right">
                               <input
-                                type="number"
-                                min={row.principalComponent}
-                                step="0.01"
+                                type="text"
+                                inputMode="decimal"
                                 aria-label={`EMI amount for month ${row.installmentNo}`}
-                                disabled={Boolean(editingLoan)}
-                                value={row.emiAmount}
+                                value={Object.prototype.hasOwnProperty.call(emiDrafts, String(row.installmentNo))
+                                  ? emiDrafts[String(row.installmentNo)]
+                                  : (Object.prototype.hasOwnProperty.call(form.emiOverrides || {}, String(row.installmentNo))
+                                    ? form.emiOverrides[String(row.installmentNo)]
+                                    : row.emiAmount)}
                                 onChange={(event) => {
                                   const value = event.target.value;
-                                  if (value !== '' && Number(value) < row.principalComponent) {
+                                  if (!/^\d*\.?\d*$/.test(value)) return;
+                                  setEmiDrafts((current) => ({ ...current, [String(row.installmentNo)]: value }));
+                                  if (value === '' || (Number.isFinite(Number(value)) && Number(value) >= row.principalComponent)) {
+                                    setForm((current) => ({
+                                      ...current,
+                                      emiOverrides: { ...(current.emiOverrides || {}), [String(row.installmentNo)]: value },
+                                    }));
+                                  }
+                                }}
+                                onBlur={() => {
+                                  const key = String(row.installmentNo);
+                                  if (!Object.prototype.hasOwnProperty.call(emiDrafts, key)) return;
+                                  const value = emiDrafts[key];
+                                  if (value !== '' && (!Number.isFinite(Number(value)) || Number(value) < row.principalComponent)) {
                                     onToast(`EMI cannot be less than fixed principal ${formatINRExact(row.principalComponent)}.`, 'error');
+                                    setEmiDrafts((current) => { const next = { ...current }; delete next[key]; return next; });
                                     return;
                                   }
                                   setForm((current) => {
                                     const nextOverrides = { ...(current.emiOverrides || {}) };
-                                    if (value === '') delete nextOverrides[String(row.installmentNo)];
-                                    else nextOverrides[String(row.installmentNo)] = value;
+                                    nextOverrides[key] = value;
                                     return { ...current, emiOverrides: nextOverrides };
                                   });
+                                  setEmiDrafts((current) => { const next = { ...current }; delete next[key]; return next; });
                                 }}
                                 className="w-28 rounded-lg border border-slate-200 px-2 py-1 text-right font-mono font-bold text-blue-800 focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-100 disabled:bg-slate-50"
                               />
-                              {row.emiOverridden && <span className="ml-1 text-[9px] font-semibold text-blue-700">Edited</span>}
                             </td>
                           </tr>
                         ))}
